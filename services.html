@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | LearnPlus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
+    }
+
+    .course-card {
+      background-color: #000 !important;
+      color: #fff !important;
+      border: 1px solid #222;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+    }
+
+    .course-card .card-title,
+    .course-card .card-text,
+    .course-card p,
+    .course-card strong {
+      color: #fff !important;
+    }
+
+    .course-card .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+      color: white;
+    }
+
+    .course-card .btn-primary:hover {
+      background-color: #003c9e;
+    }
+
+    h1, h5 {
+      color: #ffffff;
+    }
+
+    footer {
+      background-color: #1f1f1f;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">LearnPlus</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Our Courses</h1>
+  <div class="row g-4" id="courses-container">
+  </div>
+</div>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookingModalLabel">Book Course</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="bookingForm">
+          <input type="hidden" id="courseName" name="courseName">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select class="form-select" required>
+              <option value="">Choose...</option>
+              <option>Credit Card</option>
+              <option>PayPal</option>
+              <option>Bank Transfer</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-white text-center py-3 mt-5">
+  <div class="container">
+    <small>&copy; 2025 LearnPlus. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+  const courses = [
+    {
+      title: "HTML & CSS",
+      image: "images/html img.png",
+      description: "Learn the foundations of web development.",
+      price: "$49"
+    },
+    {
+      title: "JavaScript Basics",
+      image: "images/javascript.png",
+      description: "Interactive web programming with JS.",
+      price: "$59"
+    },
+    {
+      title: "Full Stack Bootcamp",
+      image: "images/Full-Stack-Web-Development-Course.png",
+      description: "Become a full-stack web developer.",
+      price: "$199"
+    },
+    {
+      title: "Python for Beginners",
+      image: "images/python-programming-language.png",
+      description: "Start coding with one of the most powerful and versatile languages.",
+      price: "$69"
+    },
+    {
+      title: "React JS",
+      image: "images/React_logo.png",
+      description: "Build dynamic and powerful single-page applications.",
+      price: "$89"
+    },
+    {
+      title: "SQL & Databases",
+      image: "images/sql.png",
+      description: "Master database management and querying using SQL.",
+      price: "$39"
+    }
+  ];
+
+  const container = document.getElementById("courses-container");
+  courses.forEach(course => {
+    container.innerHTML += `
+      <div class="col-md-4">
+        <div class="card course-card h-100">
+          <img src="${course.image}" class="card-img-top" alt="${course.title}">
+          <div class="card-body">
+            <h5 class="card-title">${course.title}</h5>
+            <p class="card-text">${course.description}</p>
+            <p><strong>Price:</strong> ${course.price}</p>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" onclick="bookCourse('${course.title}')">Book Now</button>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  function bookCourse(courseTitle) {
+    document.getElementById("courseName").value = courseTitle;
+    document.getElementById("bookingModalLabel").innerText = `Book Course: ${courseTitle}`;
+  }
+
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Your booking has been received. We will contact you soon!");
+    const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+    modal.hide();
+    this.reset();
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

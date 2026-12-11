@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | LearnPlus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    .navbar,
+    footer {
+      background-color: #1f1f1f !important;
+      color: #ffffff !important;
+    }
+
+    .hero-section {
+      background-image: url('images/image.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .hero-section p {
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">LearnPlus</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div>
+      <h1>Welcome to LearnPlus</h1>
+      <p>Book your next programming course with us!</p>
+    </div>
+  </section>
+
+  <div class="container mt-5">
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <h3 class="fw-bold">Expert Instructors</h3>
+        <p>Learn from industry professionals with real-world experience.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h3 class="fw-bold">Flexible Learning</h3>
+        <p>Online and offline courses to fit your schedule.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h3 class="fw-bold">Certification</h3>
+        <p>Earn certificates to boost your resume.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-white text-center py-3 mt-5">
+    <div class="container">
+      <small>&copy; 2025 LearnPlus. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
