@@ -1,5 +1,8 @@
 # LearnPlus - Course Booking Site
 
+![LearnPlus home page](docs/screenshot-home.png)
+
+
 A static multi-page website for an online course booking service, built with HTML, CSS and Bootstrap 5.
 
 ## Pages
